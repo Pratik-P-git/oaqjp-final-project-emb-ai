@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Emotion Detector</title>
+  <script>
+   async function analyzeEmotion() {
+  const text = document.getElementById("textToAnalyze").value;
+  const url = "/emotionDetector?textToAnalyze=" + encodeURIComponent(text);
+  const res = await fetch(url);
+  const data = await res.text();
+  document.getElementById("result").innerHTML = data;
+}
+  </script>
+</head>
+<body>
+  <h2>Emotion Detection</h2>
+  <input id="textToAnalyze" type="text" placeholder="Enter text..." style="width: 360px;" />
+  <button type="button" onclick="analyzeEmotion()">Analyze</button>
+  <p id="result"></p>
+</body>
+</html>
